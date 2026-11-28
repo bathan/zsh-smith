@@ -58,4 +58,4 @@ if (( failures )); then
   print -ru2 -- "$failures problem(s) found"
   return 1
 fi
-print -r -- "all ${#skills} skills valid"
+print -r -- "⚒️  All ${#skills} skills hold true."

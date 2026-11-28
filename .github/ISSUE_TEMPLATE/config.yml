@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: zsh questions not about these skills
+  - name: Questions about zsh itself
     url: https://www.zsh.org/mla/
-    about: General zsh questions belong on the zsh mailing lists.
+    about: General zsh questions belong to the councils of zsh, its mailing lists.
+  - name: Report harmful advice privately
+    url: mailto:zsh-smith@bathan.dev
+    about: For advice in a skill that could cause harm and should not be described in public.

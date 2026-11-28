@@ -104,7 +104,7 @@ local out=${output[-1]:-}     # o:= stores "-o" "file"; the value is the last el
 - Changing global options (`setopt ...`) in a function without `emulate -L zsh` or `setopt local_options`.
 - Parsing `ls` output, when a glob with qualifiers does the job.
 
-## Further reading
+## Lore
 
 - [Parameter expansion](https://zsh.sourceforge.io/Doc/Release/Expansion.html#Parameter-Expansion)
 - [Parameter expansion flags](https://zsh.sourceforge.io/Doc/Release/Expansion.html#Parameter-Expansion-Flags)

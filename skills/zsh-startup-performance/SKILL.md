@@ -102,7 +102,7 @@ zsh -xi -c exit 2>&1 | grep -n 'setopt'
 
 `zcompile ~/.zshrc` creates `~/.zshrc.zwc`, which zsh loads when it is newer than the source. The gain is usually small, and a stale `.zwc` can hide edits. Compile big, rarely edited files (for example the completion dump) rather than files you edit often.
 
-## Further reading
+## Lore
 
 - [Startup and shutdown files](https://zsh.sourceforge.io/Doc/Release/Files.html#Startup_002fShutdown-Files)
 - [The zsh/zprof module](https://zsh.sourceforge.io/Doc/Release/Zsh-Modules.html#The-zsh_002fzprof-Module)

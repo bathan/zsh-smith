@@ -1,4 +1,4 @@
-name: Incorrect or outdated advice
+name: "🐉 A flaw in the blade"
 description: A command, claim or example in a skill is wrong, outdated or unsafe.
 labels: ["incorrect advice"]
 body:
@@ -12,14 +12,14 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: What is wrong
+      label: Where the blade fails
       description: Quote the text from the skill and explain what is wrong with it.
     validations:
       required: true
   - type: textarea
     id: repro
     attributes:
-      label: Reproduction
+      label: How to see it fail
       description: A minimal command run in a clean shell (`zsh -f`) and its actual output.
       render: zsh
     validations:
@@ -34,5 +34,5 @@ body:
   - type: textarea
     id: fix
     attributes:
-      label: Suggested fix
+      label: How it might be mended
       description: Optional. A link to the relevant zsh manual section helps.

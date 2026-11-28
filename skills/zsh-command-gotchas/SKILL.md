@@ -101,7 +101,7 @@ fi
 
 This leaves interactive shells unchanged. It does not cover colon modifiers, `=` expansion, special variable names or the builtin differences, so the habits above still matter. Other agents that don't set the marker still get plain zsh behaviour.
 
-## Further reading
+## Lore
 
 - [Zsh FAQ 3.1: why `$var` with spaces doesn't split](https://zsh.sourceforge.io/FAQ/zshfaq03.html)
 - [Zsh FAQ 2.5: similarities with (and differences from) bash](https://zsh.sourceforge.io/FAQ/zshfaq02.html)

@@ -114,7 +114,7 @@ zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/compcache
 
 Set zstyles after `compinit`. Frameworks set many of their own, so check for existing ones before adding a duplicate (`zstyle -L ':completion:*'`).
 
-## Further reading
+## Lore
 
 - [Completion system: initialization (`compinit`)](https://zsh.sourceforge.io/Doc/Release/Completion-System.html#Initialization)
 - [Completion directories and `fpath`](https://zsh.sourceforge.io/Doc/Release/Completion-System.html#Completion-Directories)
