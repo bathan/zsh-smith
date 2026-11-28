@@ -28,7 +28,7 @@ Place the skill folders where your agent looks for them:
 | Cursor (also) | `~/.cursor/skills/` |
 
 ```sh
-git clone <this repository> zsh-smith
+git clone https://github.com/bathan/zsh-smith.git
 mkdir -p ~/.agents/skills
 cp -R zsh-smith/skills/* ~/.agents/skills/
 # Claude Code: link each skill, so one copy serves every agent
@@ -41,8 +41,10 @@ done
 Or let the [`skills`](https://github.com/vercel-labs/skills) CLI carry them for you:
 
 ```sh
-npx skills add <this repository> --global
+npx skills add bathan/zsh-smith --global
 ```
+
+Or take a finished blade from [Releases](https://github.com/bathan/zsh-smith/releases): each release has the skills as `.zip` and `.tar.gz`, with checksums. What changed in each is told in the [Chronicles](CHANGELOG.md).
 
 ## The lore of zsh
 

@@ -1,0 +1,51 @@
+name: release
+
+# Push a tag such as v1.2.0 whose section exists in CHANGELOG.md, and this
+# validates the skills, builds the archives and publishes the GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install zsh
+        run: sudo apt-get update && sudo apt-get install -y zsh
+
+      - name: Validate skills
+        run: ./scripts/validate
+
+      - name: Read release notes from CHANGELOG.md
+        id: notes
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          awk -v tag="$TAG" '
+            index($0, "## " tag " ") == 1 || $0 == "## " tag { found = 1; title = substr($0, 4); next }
+            /^## / && found { exit }
+            found { print }
+            END { if (!found) exit 1; print title > "title.txt" }
+          ' CHANGELOG.md > notes.md || { echo "No '## $TAG' section in CHANGELOG.md" >&2; exit 1; }
+          echo "title=$(cat title.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Build archives
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          mkdir dist
+          git archive --format=tar.gz --prefix="zsh-smith-$TAG/" -o "dist/zsh-smith-$TAG.tar.gz" HEAD skills LICENSE README.md
+          git archive --format=zip --prefix="zsh-smith-$TAG/" -o "dist/zsh-smith-$TAG.zip" HEAD skills LICENSE README.md
+          (cd dist && sha256sum * > SHA256SUMS)
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          TITLE: ${{ steps.notes.outputs.title }}
+        run: gh release create "$TAG" dist/* --title "$TITLE" --notes-file notes.md --verify-tag
