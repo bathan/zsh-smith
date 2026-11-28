@@ -10,6 +10,7 @@ Each skill is a folder with a `SKILL.md` file in the open [Agent Skills](https:/
 |---|---|
 | [`zsh-scripting`](skills/zsh-scripting/SKILL.md) | Idiomatic, defensive zsh scripts and functions: `emulate -L`, arrays and expansion flags, glob qualifiers, `zparseopts`, traps, modules, tracing a failing script |
 | [`zsh-completions`](skills/zsh-completions/SKILL.md) | `compinit` and `fpath` setup, installing generated completions, writing `_arguments` completion functions, debugging completions that don't load |
+| [`zsh-command-gotchas`](skills/zsh-command-gotchas/SKILL.md) | Bash habits that break when commands run in zsh: no word splitting, `$var:` modifiers, `no matches found`, `=` expansion, special variable names. For agents and people whose shell tool or ssh login shell is zsh |
 | [`zsh-startup-performance`](skills/zsh-startup-performance/SKILL.md) | Measuring and fixing slow shell startup, `zprof`, timestamped traces, caching and lazy-loading, finding which startup file sets what |
 
 The skills target zsh 5.8 or later on macOS and Linux.
