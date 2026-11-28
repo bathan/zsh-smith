@@ -1,0 +1,61 @@
+#!/usr/bin/env zsh
+# Validate every skill in skills/:
+#   - SKILL.md starts with YAML frontmatter holding `name` and `description`
+#   - name matches the folder, is lowercase-hyphenated and at most 64 characters
+#   - description is at most 1024 characters
+#   - every ```zsh code block passes `zsh -n`
+emulate -L zsh
+setopt err_return no_unset pipe_fail extended_glob
+
+root=${0:A:h:h}
+failures=0
+
+fail() {
+  print -ru2 -- "FAIL $1: $2"
+  (( failures++ )) || true
+}
+
+frontmatter_value() {  # frontmatter_value <file> <key>
+  awk -v key="$2" '
+    NR == 1 && $0 != "---" { exit }
+    NR > 1 && $0 == "---" { exit }
+    NR > 1 && index($0, key ":") == 1 { sub("^" key ":[ ]*", ""); print; exit }
+  ' $1
+}
+
+skills=($root/skills/*/SKILL.md(N))
+(( $#skills )) || { print -ru2 -- "no skills found under $root/skills"; return 1 }
+
+tmp=$(mktemp -d)
+trap 'rm -rf -- $tmp' EXIT
+
+for file in $skills; do
+  dir=${file:h:t}
+  before=$failures
+  name=$(frontmatter_value $file name)
+  description=$(frontmatter_value $file description)
+
+  [[ $name == $dir ]] || fail $dir "name '$name' does not match folder '$dir'"
+  [[ $name == [a-z0-9]##(-[a-z0-9]##)# ]] || fail $dir "name must be lowercase letters, digits and single hyphens"
+  (( $#name <= 64 )) || fail $dir "name longer than 64 characters"
+  [[ -n $description ]] || fail $dir "missing description"
+  (( $#description <= 1024 )) || fail $dir "description longer than 1024 characters"
+
+  # Extract each ```zsh block into its own file and syntax-check it.
+  awk -v out="$tmp/$dir" '
+    /^```zsh[[:space:]]*$/ { n++; inblock = 1; next }
+    /^```/ && inblock { inblock = 0; next }
+    inblock { print > (out "-" n ".zsh") }
+  ' $file
+  for block in $tmp/$dir-*.zsh(N); do
+    zsh -n $block 2>$tmp/err || fail $dir "zsh block ${${block:t:r}##*-} does not parse: $(<$tmp/err)"
+  done
+
+  (( failures == before )) && print -r -- "ok   $dir"
+done
+
+if (( failures )); then
+  print -ru2 -- "$failures problem(s) found"
+  return 1
+fi
+print -r -- "all ${#skills} skills valid"
