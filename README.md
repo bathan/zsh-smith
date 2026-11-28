@@ -42,6 +42,26 @@ Or install with the [`skills`](https://github.com/vercel-labs/skills) CLI:
 npx skills add <this repository> --global
 ```
 
+## About zsh
+
+| | |
+|---|---|
+| Official site | https://www.zsh.org/ |
+| Manual | https://zsh.sourceforge.io/Doc/Release/index.html |
+| FAQ | https://zsh.sourceforge.io/FAQ/ |
+| A User's Guide to the Z-Shell | https://zsh.sourceforge.io/Guide/ |
+| Source code (official) | https://sourceforge.net/p/zsh/code/ci/master/tree/ |
+| Source code (GitHub mirror) | https://github.com/zsh-users/zsh |
+| Mailing lists | https://www.zsh.org/mla/ |
+| zsh-users (community projects: completions, autosuggestions, syntax highlighting) | https://github.com/zsh-users |
+
+Each skill ends with links to the manual sections it is based on.
+
+## About Agent Skills
+
+- Format: [Agent Skills overview](https://agentskills.io/) and [specification](https://agentskills.io/specification)
+- Agent docs: [Claude Code](https://code.claude.com/docs/en/skills), [Codex](https://developers.openai.com/codex/skills), [Cursor](https://cursor.com/docs/skills)
+
 ## Validate
 
 ```sh
@@ -52,10 +72,7 @@ This checks that every skill has valid frontmatter (a `name` matching its folder
 
 ## Contributing
 
-- One skill per folder under `skills/`, named in lowercase with hyphens.
-- Keep each `SKILL.md` focused and short. Prefer commands and examples that can be checked over general advice.
-- Check behaviour against the [zsh manual](https://zsh.sourceforge.io/Doc/Release/) or a real `zsh -f` session before documenting it.
-- Run `./scripts/validate` before opening a pull request.
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem, propose a skill and what a pull request needs.
 
 ## License
 

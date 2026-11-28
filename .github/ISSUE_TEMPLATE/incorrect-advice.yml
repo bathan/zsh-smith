@@ -1,0 +1,38 @@
+name: Incorrect or outdated advice
+description: A command, claim or example in a skill is wrong, outdated or unsafe.
+labels: ["incorrect advice"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill and section
+      placeholder: zsh-scripting, "Globbing"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Quote the text from the skill and explain what is wrong with it.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: A minimal command run in a clean shell (`zsh -f`) and its actual output.
+      render: zsh
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: zsh version and OS
+      placeholder: zsh 5.9 (macOS 15)
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: Optional. A link to the relevant zsh manual section helps.

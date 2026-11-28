@@ -1,0 +1,30 @@
+name: New skill
+description: Propose a new zsh skill, or a new section for an existing one.
+labels: ["new skill"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Proposed skill name
+      placeholder: zsh-line-editor
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What agents or people get wrong today
+      description: Concrete examples of mistakes this skill would prevent.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What it would cover, and what it would leave out. Mention overlap with existing skills.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: zsh manual sections or other references the content would be based on.

@@ -101,3 +101,12 @@ zsh -xi -c exit 2>&1 | grep -n 'setopt'
 ## Byte-compiling
 
 `zcompile ~/.zshrc` creates `~/.zshrc.zwc`, which zsh loads when it is newer than the source. The gain is usually small, and a stale `.zwc` can hide edits. Compile big, rarely edited files (for example the completion dump) rather than files you edit often.
+
+## Further reading
+
+- [Startup and shutdown files](https://zsh.sourceforge.io/Doc/Release/Files.html#Startup_002fShutdown-Files)
+- [The zsh/zprof module](https://zsh.sourceforge.io/Doc/Release/Zsh-Modules.html#The-zsh_002fzprof-Module)
+- [Prompt escapes for dates and times (`%D{...}` in `PS4`)](https://zsh.sourceforge.io/Doc/Release/Prompt-Expansion.html#Date-and-time)
+- [`zcompile`](https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html#index-zcompile)
+- [Completion system initialization (`compinit -C`, `-d`)](https://zsh.sourceforge.io/Doc/Release/Completion-System.html#Initialization)
+- [zsh-bench: benchmarking interactive zsh](https://github.com/romkatv/zsh-bench)

@@ -103,3 +103,19 @@ local out=${output[-1]:-}     # o:= stores "-o" "file"; the value is the last el
 - `local x=$(cmd)`. As in bash, `local` hides the exit status. Declare first, then assign.
 - Changing global options (`setopt ...`) in a function without `emulate -L zsh` or `setopt local_options`.
 - Parsing `ls` output, when a glob with qualifiers does the job.
+
+## Further reading
+
+- [Parameter expansion](https://zsh.sourceforge.io/Doc/Release/Expansion.html#Parameter-Expansion)
+- [Parameter expansion flags](https://zsh.sourceforge.io/Doc/Release/Expansion.html#Parameter-Expansion-Flags)
+- [Modifiers (`:t`, `:h`, `:A`, ...)](https://zsh.sourceforge.io/Doc/Release/Expansion.html#Modifiers)
+- [Glob qualifiers](https://zsh.sourceforge.io/Doc/Release/Expansion.html#Glob-Qualifiers)
+- [`emulate`](https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html#index-emulate)
+- [Options (`err_return`, `local_options`, ...)](https://zsh.sourceforge.io/Doc/Release/Options.html#Description-of-Options)
+- [`zparseopts` (zsh/zutil)](https://zsh.sourceforge.io/Doc/Release/Zsh-Modules.html#index-zparseopts)
+- [`always` blocks and other complex commands](https://zsh.sourceforge.io/Doc/Release/Shell-Grammar.html#Complex-Commands)
+- [Modules: zsh/datetime](https://zsh.sourceforge.io/Doc/Release/Zsh-Modules.html#The-zsh_002fdatetime-Module)
+- [Modules: zsh/stat](https://zsh.sourceforge.io/Doc/Release/Zsh-Modules.html#The-zsh_002fstat-Module)
+- [Modules: zsh/system](https://zsh.sourceforge.io/Doc/Release/Zsh-Modules.html#The-zsh_002fsystem-Module)
+- [Modules: zsh/mapfile](https://zsh.sourceforge.io/Doc/Release/Zsh-Modules.html#The-zsh_002fmapfile-Module)
+- [A User's Guide to the Z-Shell](https://zsh.sourceforge.io/Guide/)

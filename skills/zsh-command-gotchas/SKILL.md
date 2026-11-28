@@ -100,3 +100,14 @@ fi
 ```
 
 This leaves interactive shells unchanged. It does not cover colon modifiers, `=` expansion, special variable names or the builtin differences, so the habits above still matter. Other agents that don't set the marker still get plain zsh behaviour.
+
+## Further reading
+
+- [Zsh FAQ 3.1: why `$var` with spaces doesn't split](https://zsh.sourceforge.io/FAQ/zshfaq03.html)
+- [Zsh FAQ 2.5: similarities with (and differences from) bash](https://zsh.sourceforge.io/FAQ/zshfaq02.html)
+- [`SH_WORD_SPLIT` option](https://zsh.sourceforge.io/Doc/Release/Options.html#index-SH_005fWORD_005fSPLIT)
+- [`NOMATCH` option](https://zsh.sourceforge.io/Doc/Release/Options.html#index-NOMATCH)
+- [`EQUALS` option](https://zsh.sourceforge.io/Doc/Release/Options.html#index-EQUALS)
+- [Modifiers after `$var:`](https://zsh.sourceforge.io/Doc/Release/Expansion.html#Modifiers)
+- [Parameters set by the shell (`status`, `path`, ...)](https://zsh.sourceforge.io/Doc/Release/Parameters.html#Parameters-Set-By-The-Shell)
+- [The zsh/net/tcp module (`ztcp`)](https://zsh.sourceforge.io/Doc/Release/Zsh-Modules.html#The-zsh_002fnet_002ftcp-Module)
