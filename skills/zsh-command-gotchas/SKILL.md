@@ -1,6 +1,6 @@
 ---
 name: zsh-command-gotchas
-description: Bash habits that silently break when commands run in zsh - no word splitting of $var, history modifiers after $var: (git rev:path, refspecs, scp), "no matches found" from unquoted globs, = expansion, read-only and tied variable names (status, path), echo escapes, read -a, /dev/tcp. Use whenever a shell tool, terminal or ssh login shell runs zsh (the macOS default) and a one-liner or script snippet written bash-style is about to run, or when a command fails with "no matches found", "= not found", "read-only variable", "bad option: -a", "parse error near", or every later command says "command not found".
+description: Bash habits that silently break when commands run in zsh - no word splitting of $var, history modifiers after $var: (git rev:path, refspecs, scp, ffmpeg filter strings), "no matches found" from unquoted globs, = expansion, read-only and tied variable names (status, path), echo escapes, read -a, /dev/tcp. Use whenever a shell tool, terminal or ssh login shell runs zsh (the macOS default) and a one-liner or script snippet written bash-style is about to run, or when a command fails with "no matches found", "= not found", "read-only variable", "bad option: -a", "parse error near", or every later command says "command not found".
 ---
 
 # Zsh command gotchas
@@ -36,9 +36,12 @@ rev=origin/main
 git show "$rev:apps/x.ts"           # becomes ${rev:a} + "pps/x.ts", an absolute path under $PWD
 git push origin "$sha:refs/heads/x" # becomes ${sha:r} + "efs/heads/x"
 scp file "$host:docs/"              # becomes ${host:h}...
+ffmpeg -i in.mov -vf "scale=$w:$h:flags=lanczos" out.mp4   # h=1920 gives "1920ags=lanczos"
 ```
 
-These fail with "not found" or "does not match any", which can look like a believable answer (for example "the file is absent at every ref").
+These fail with "not found" or "does not match any", which can look like a believable answer (for example "the file is absent at every ref"). The error may also come from the tool and not the shell: ffmpeg only says `Option not found`.
+
+Some letters take more text with them. `:f` repeats the modifier that follows it, so `$h:flags` loses `:fl` and leaves `ags`. `:s` starts a substitution, so `"$v:sws_flags=x"` stops with `bad substitution`. Option lists joined by colons (ffmpeg filters, `PATH`-style strings, `host:port`) are all exposed.
 
 Fix: always brace a variable that sits right before a colon: `"${rev}:apps/x.ts"`, `"${sha}:refs/heads/x"`, `"${host}:docs/"`. A literal before the colon is safe, and so is a colon followed by `$` (`"main:$file"`). For git file checks, `git ls-tree -r --name-only "$rev" -- "$file"` avoids the colon entirely.
 
